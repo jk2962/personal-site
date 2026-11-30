@@ -6,7 +6,7 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const res = await fetch('https://www.fotmob.com/teams/10260/fixtures/manchester-united', { headers: { 'user-agent': UA } });
 if (!res.ok) throw new Error(`FotMob returned ${res.status}`);
 const html = await res.text();
-const raw = html.match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s)?.[1];
+const raw = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1];
 if (!raw) throw new Error('FotMob page layout changed: no __NEXT_DATA__');
 const fixtures = JSON.parse(raw).props?.pageProps?.fallback?.['team-10260']?.fixtures?.allFixtures?.fixtures;
 if (!Array.isArray(fixtures)) throw new Error('FotMob page layout changed: no fixtures list');
